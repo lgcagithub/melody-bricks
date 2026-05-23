@@ -10,6 +10,10 @@ export interface Brick {
   alive: boolean;
 }
 
+// 砖块二维数组辅助类型: rows[col] 而非 cols[row]
+export type BrickRow = Brick[];
+export type BrickGrid = BrickRow[];
+
 // 球
 export interface Ball {
   x: number;
@@ -25,8 +29,8 @@ export interface Paddle {
   y: number;
   width: number;
   height: number;
-  vx: number;           // 当前帧水平速度
-  history: number[];     // 最近位移累积记录
+  vx: number;           // 当前帧水平速度 (px/s)
+  history: number[];     // 最近每帧水平位移 (px), 窗口 = PADDLE_HISTORY_MS
 }
 
 // 粒子
@@ -72,7 +76,7 @@ export type GameStatus = 'idle' | 'playing' | 'paused' | 'level_complete' | 'gam
 export interface GameState {
   ball: Ball;
   paddle: Paddle;
-  bricks: Brick[][];        // [row][col]
+  bricks: BrickGrid;          // bricks[row][col]
   particles: Particle[];
   floatingTexts: FloatingText[];
   score: number;
