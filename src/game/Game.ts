@@ -10,6 +10,8 @@ import {
   WORLD_W, WORLD_H, BALL_RADIUS, BALL_INITIAL_SPEED,
   V_MAX, PADDLE_WIDTH, PADDLE_HEIGHT, PADDLE_Y,
   PADDLE_HISTORY_MS, INITIAL_LIVES, MAX_PARTICLES,
+  PARTICLE_COUNT_MIN, PARTICLE_COUNT_MAX,
+  PARTICLE_LIFE_MIN, PARTICLE_LIFE_MAX,
 } from '../config';
 
 export class Game {
@@ -229,6 +231,25 @@ export class Game {
     if (brick.hp <= 0) {
       brick.alive = false;
       event.brick!.destroyed = true;
+
+      // Generate particles
+      const count = PARTICLE_COUNT_MIN + Math.floor(Math.random() * (PARTICLE_COUNT_MAX - PARTICLE_COUNT_MIN));
+      const hue = brick.col * 30;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 80 + Math.random() * 250;
+        const life = PARTICLE_LIFE_MIN + Math.random() * (PARTICLE_LIFE_MAX - PARTICLE_LIFE_MIN);
+        s.particles.push({
+          x: brick.x + brick.w / 2,
+          y: brick.y + brick.h / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 100,
+          life,
+          maxLife: life,
+          color: `hsl(${hue}, 70%, ${45 + Math.random() * 20}%)`,
+          size: 3 + Math.random() * 5,
+        });
+      }
     }
 
     const now = performance.now();
