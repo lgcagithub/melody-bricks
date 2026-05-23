@@ -5,7 +5,7 @@ const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 
 /** 列索引(0-11) → 音名字符串 */
 export function colToNote(col: number): string {
   if (col < 0 || col > 11) throw new RangeError(`col must be 0-11, got ${col}`);
-  return NOTE_NAMES[col];
+  return NOTE_NAMES[col]!;
 }
 
 /** 球速 → 八度区间 (2-6), 等分线性 */

@@ -2,20 +2,15 @@ import { describe, it, expect } from 'vitest';
 import {
   aabbIntersect,
   getCollisionFace,
-  checkBrickCollision,
   checkPaddleCollision,
   checkWallCollision,
   reflectVelocity,
 } from '../game/Physics';
 import { WORLD_W, WORLD_H, BALL_RADIUS, BRICK_W, BRICK_H } from '../config';
-import type { Ball, Paddle, Brick } from '../types';
+import type { Ball, Paddle } from '../types';
 
 function makeBall(x: number, y: number, vx: number, vy: number): Ball {
   return { x, y, vx, vy, radius: BALL_RADIUS };
-}
-
-function makeBrick(col: number, row: number, x: number, y: number): Brick {
-  return { col, row, x, y, w: BRICK_W, h: BRICK_H, hp: 1, alive: true };
 }
 
 function makePaddle(x: number): Paddle {

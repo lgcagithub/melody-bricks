@@ -1,5 +1,5 @@
 import type { Ball, Brick, Paddle, CollisionEvent } from '../types';
-import { BALL_RADIUS, PADDLE_SPEED_TRANSFER, PADDLE_STILL_THRESHOLD } from '../config';
+import { PADDLE_SPEED_TRANSFER, PADDLE_STILL_THRESHOLD } from '../config';
 
 // AABB collision: boxes (ax,ay,aw,ah) vs (bx,by,bw,bh)
 export function aabbIntersect(
@@ -41,7 +41,6 @@ export function checkBrickCollision(ball: Ball, brick: Brick): CollisionEvent | 
     return null;
   }
 
-  const face = getCollisionFace(ball, brickBox, ball.radius);
   const destroyed = brick.hp <= 1;
 
   return {
@@ -80,7 +79,7 @@ export function checkPaddleCollision(ball: Ball, paddle: Paddle): CollisionEvent
 }
 
 // Ball-wall collision
-export function checkWallCollision(ball: Ball, worldW: number, worldH: number): CollisionEvent | null {
+export function checkWallCollision(ball: Ball, worldW: number, _worldH: number): CollisionEvent | null {
   if (ball.x - ball.radius <= 0 || ball.x + ball.radius >= worldW) {
     return {
       type: 'wall',
