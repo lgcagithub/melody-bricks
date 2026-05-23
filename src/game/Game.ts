@@ -260,7 +260,7 @@ export class Game {
     this.spawnComboText(s.combo);
 
     const noteName = makeNoteName(event.brick!.col, event.ballSpeed, V_MAX);
-    this.spawnFloatingText(noteName, WORLD_W * 0.1, WORLD_H * 0.15);
+    this.spawnFloatingText(noteName, event.point.x, event.point.y - 20);
 
     this.audio.onCollision(event);
   }
