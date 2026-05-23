@@ -160,6 +160,17 @@ export class Renderer {
     this.drawFloatingTexts(state.floatingTexts);
     this.drawUI(state);
 
+    // Mobile portrait warning
+    if (isTouchDevice && window.innerWidth < window.innerHeight) {
+      this.ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      this.ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      this.ctx.fillStyle = '#aaa';
+      this.ctx.font = '14px monospace';
+      this.ctx.textAlign = 'center';
+      this.ctx.fillText('旋转设备以获得最佳体验', WORLD_W / 2, WORLD_H / 2);
+      this.ctx.textAlign = 'left';
+    }
+
     if (state.status === 'paused') {
       this.drawOverlay('暂停', '按空格键继续');
     } else if (state.status === 'game_over') {
