@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # Vite 开发服务器 (hot reload)
 npm run build        # TypeScript 检查 + Vite 生产构建
 npm run preview      # 预览生产构建
+npm run deploy       # 构建 + 推送 dist 到 gh-pages 分支 (GitHub Pages)
 npm test             # vitest run — 全量单测
 npm run test:watch   # vitest — 监听模式
 npx vitest run src/__tests__/<file>.test.ts  # 运行单个测试文件
