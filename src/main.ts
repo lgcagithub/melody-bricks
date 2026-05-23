@@ -11,8 +11,6 @@ const input = new InputManager(canvas);
 const audio = new AudioEngine();
 const game = new Game(input, renderer, audio);
 
-audio.init();
-
 function mainLoop(timestamp: number) {
   game.loop(timestamp);
   renderer.draw(game.state, input.isTouchDevice);
@@ -20,3 +18,9 @@ function mainLoop(timestamp: number) {
 }
 
 requestAnimationFrame(mainLoop);
+
+audio.init().then(() => {
+  console.log('Audio ready');
+}).catch((err) => {
+  console.warn('Audio init failed', err);
+});
