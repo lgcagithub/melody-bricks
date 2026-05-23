@@ -21,6 +21,9 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Brainstorming artifacts
+.superpowers/
+
 # Environment
 .env
 .env.local
