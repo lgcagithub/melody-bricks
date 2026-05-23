@@ -9,7 +9,7 @@ if (!canvas) throw new Error('Canvas element #gameCanvas not found');
 const renderer = new Renderer(canvas);
 const input = new InputManager(canvas);
 const audio = new AudioEngine();
-const game = new Game(input, renderer, audio);
+const game = new Game(input, audio);
 
 function mainLoop(timestamp: number) {
   game.loop(timestamp);

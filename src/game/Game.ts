@@ -1,10 +1,10 @@
 import type { CollisionEvent } from '../types';
 import type { InputManager } from '../input/InputManager';
-import type { Renderer } from '../render/Renderer';
+
 import type { AudioEngine } from '../audio/AudioEngine';
 import { checkBrickCollision, checkPaddleCollision, checkWallCollision, reflectVelocity, paddleReflect, countAliveBricks, getCollisionFace } from './Physics';
 import { calculateScore, shouldResetCombo } from './Scoring';
-import { generateLevel } from '../level/LevelGenerator';
+import { generateLevel, getLevelParams } from '../level/LevelGenerator';
 import { makeNoteName } from '../audio/Notes';
 import {
   WORLD_W, WORLD_H, BALL_RADIUS, BALL_INITIAL_SPEED,
@@ -18,10 +18,10 @@ export class Game {
   state!: import('../types').GameState;
   private lastTime = 0;
   private levelTransitionTimer = 0;
+  private speedMultiplier = 1.0;
 
   constructor(
     private input: InputManager,
-    _renderer: Renderer,
     private audio: AudioEngine,
   ) {
     this.resetGame();
@@ -44,12 +44,13 @@ export class Game {
       volume: 0.8,
     };
     this.state.bricks = generateLevel(this.state.level);
+    this.speedMultiplier = getLevelParams(this.state.level).speedMultiplier;
     this.lastTime = performance.now();
   }
 
   private launchBall() {
     const angle = (Math.random() - 0.5) * Math.PI / 3 + Math.PI / 2;
-    const speed = BALL_INITIAL_SPEED;
+    const speed = BALL_INITIAL_SPEED * this.speedMultiplier;
     this.state.ball.vx = Math.cos(angle) * speed;
     this.state.ball.vy = -Math.abs(Math.sin(angle) * speed);
   }
@@ -153,6 +154,7 @@ export class Game {
       this.levelTransitionTimer -= dt;
       if (this.levelTransitionTimer <= 0) {
         s.level++;
+        this.speedMultiplier = getLevelParams(s.level).speedMultiplier;
         s.bricks = generateLevel(s.level);
         this.resetBall();
         s.status = 'playing';
