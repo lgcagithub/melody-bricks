@@ -98,7 +98,6 @@ export class Game {
     }
 
     if (s.status === 'idle') {
-      this.updatePaddle(snapshot.paddleTargetX, dt);
       if (snapshot.launch) {
         this.audio.start();
         this.launchBall();
@@ -157,7 +156,6 @@ export class Game {
         this.speedMultiplier = getLevelParams(s.level).speedMultiplier;
         s.bricks = generateLevel(s.level);
         this.resetBall();
-        s.status = 'playing';
       }
     } else if (s.status === 'game_over') {
       if (snapshot.launch) {
