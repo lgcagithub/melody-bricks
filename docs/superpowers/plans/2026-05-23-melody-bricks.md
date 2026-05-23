@@ -22,7 +22,7 @@
 - Create: `vite.config.ts`
 - Create: `index.html`
 
-- [ ] **Step 1: 创建 package.json**
+- [x] **Step 1: 创建 package.json**
 
 ```json
 {
@@ -48,7 +48,7 @@
 }
 ```
 
-- [ ] **Step 2: 创建 tsconfig.json**
+- [x] **Step 2: 创建 tsconfig.json**
 
 ```json
 {
@@ -73,7 +73,7 @@
 }
 ```
 
-- [ ] **Step 3: 创建 vite.config.ts**
+- [x] **Step 3: 创建 vite.config.ts**
 
 ```typescript
 import { defineConfig } from 'vite';
@@ -83,7 +83,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 4: 创建 index.html**
+- [x] **Step 4: 创建 index.html**
 
 ```html
 <!DOCTYPE html>
@@ -105,16 +105,16 @@ export default defineConfig({
 </html>
 ```
 
-- [ ] **Step 5: 安装依赖**
+- [x] **Step 5: 安装依赖**
 
 Run: `npm install`
 
-- [ ] **Step 6: 验证 — 启动开发服务器**
+- [x] **Step 6: 验证 — 启动开发服务器**
 
 Run: `npx vite --host 0.0.0.0`
 Expected: 服务器启动，浏览器打开后显示黑色页面（Canvas 已渲染但无内容）
 
-- [ ] **Step 7: 提交**
+- [x] **Step 7: 提交**
 
 ```bash
 git add package.json tsconfig.json vite.config.ts index.html package-lock.json .gitignore
@@ -133,7 +133,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Create: `src/config.ts`
 - Create: `src/types.ts`
 
-- [ ] **Step 1: 创建 src/config.ts**
+- [x] **Step 1: 创建 src/config.ts**
 
 ```typescript
 // 逻辑画布尺寸 (固定, 与屏幕无关)
@@ -177,7 +177,7 @@ export const PARTICLE_LIFE_MAX = 0.5;
 export const PARTICLE_GRAVITY = 400; // px/s²
 ```
 
-- [ ] **Step 2: 创建 src/types.ts**
+- [x] **Step 2: 创建 src/types.ts**
 
 ```typescript
 // 砖块数据
@@ -276,7 +276,7 @@ export interface InputSnapshot {
 }
 ```
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 git add src/config.ts src/types.ts
@@ -293,7 +293,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Create: `src/audio/Notes.ts`
 - Create: `src/__tests__/Notes.test.ts`
 
-- [ ] **Step 1: 编写测试**
+- [x] **Step 1: 编写测试**
 
 创建 `src/__tests__/Notes.test.ts`:
 
@@ -340,12 +340,12 @@ describe('makeNoteName', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run src/__tests__/Notes.test.ts`
 Expected: FAIL — 模块尚不存在
 
-- [ ] **Step 3: 实现 src/audio/Notes.ts**
+- [x] **Step 3: 实现 src/audio/Notes.ts**
 
 ```typescript
 import { V_MAX } from '../config';
@@ -376,12 +376,12 @@ export function makeNoteName(col: number, speed: number, vMax: number = V_MAX): 
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run src/__tests__/Notes.test.ts`
 Expected: 16 tests PASS
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/audio/Notes.ts src/__tests__/Notes.test.ts
@@ -398,7 +398,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Create: `src/game/Physics.ts`
 - Create: `src/__tests__/Physics.test.ts`
 
-- [ ] **Step 1: 编写测试**
+- [x] **Step 1: 编写测试**
 
 创建 `src/__tests__/Physics.test.ts`:
 
@@ -529,12 +529,12 @@ describe('reflectVelocity', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run src/__tests__/Physics.test.ts`
 Expected: FAIL
 
-- [ ] **Step 3: 实现 src/game/Physics.ts**
+- [x] **Step 3: 实现 src/game/Physics.ts**
 
 ```typescript
 import type { Ball, Brick, Paddle, CollisionEvent } from '../types';
@@ -665,12 +665,12 @@ export function countAliveBricks(bricks: Brick[][]): number {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run src/__tests__/Physics.test.ts`
 Expected: ALL PASS
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/game/Physics.ts src/__tests__/Physics.test.ts
@@ -687,7 +687,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Create: `src/game/Scoring.ts`
 - Create: `src/__tests__/Scoring.test.ts`
 
-- [ ] **Step 1: 编写测试**
+- [x] **Step 1: 编写测试**
 
 创建 `src/__tests__/Scoring.test.ts`:
 
@@ -727,12 +727,12 @@ describe('shouldResetCombo', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run src/__tests__/Scoring.test.ts`
 Expected: FAIL
 
-- [ ] **Step 3: 实现 src/game/Scoring.ts**
+- [x] **Step 3: 实现 src/game/Scoring.ts**
 
 ```typescript
 import { BASE_SCORE, COMBO_BONUS, COMBO_TIMEOUT_MS } from '../config';
@@ -747,12 +747,12 @@ export function shouldResetCombo(lastHitTime: number, now: number): boolean {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run src/__tests__/Scoring.test.ts`
 Expected: ALL PASS
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/game/Scoring.ts src/__tests__/Scoring.test.ts
@@ -768,7 +768,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Create: `src/audio/AudioEngine.ts`
 
-- [ ] **Step 1: 创建 src/audio/AudioEngine.ts**
+- [x] **Step 1: 创建 src/audio/AudioEngine.ts**
 
 ```typescript
 import type { CollisionEvent } from '../types';
@@ -803,7 +803,7 @@ export class AudioEngine {
 }
 ```
 
-- [ ] **Step 2: 提交**
+- [x] **Step 2: 提交**
 
 ```bash
 git add src/audio/AudioEngine.ts
@@ -819,7 +819,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Create: `src/input/InputManager.ts`
 
-- [ ] **Step 1: 创建 src/input/InputManager.ts**
+- [x] **Step 1: 创建 src/input/InputManager.ts**
 
 ```typescript
 import type { InputSnapshot } from '../types';
@@ -922,7 +922,7 @@ export class InputManager {
 }
 ```
 
-- [ ] **Step 2: 提交**
+- [x] **Step 2: 提交**
 
 ```bash
 git add src/input/InputManager.ts
@@ -938,7 +938,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Create: `src/render/Renderer.ts`
 
-- [ ] **Step 1: 创建 src/render/Renderer.ts**
+- [x] **Step 1: 创建 src/render/Renderer.ts**
 
 ```typescript
 import type { Ball, Brick, Paddle, Particle, FloatingText, GameState } from '../types';
@@ -1127,7 +1127,7 @@ export class Renderer {
 }
 ```
 
-- [ ] **Step 2: 提交**
+- [x] **Step 2: 提交**
 
 ```bash
 git add src/render/Renderer.ts
@@ -1144,7 +1144,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Create: `src/level/LevelGenerator.ts`
 - Create: `src/__tests__/LevelGenerator.test.ts`
 
-- [ ] **Step 1: 编写测试**
+- [x] **Step 1: 编写测试**
 
 创建 `src/__tests__/LevelGenerator.test.ts`:
 
@@ -1208,12 +1208,12 @@ describe('getLevelParams', () => {
 });
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run src/__tests__/LevelGenerator.test.ts`
 Expected: FAIL
 
-- [ ] **Step 3: 实现 src/level/LevelGenerator.ts**
+- [x] **Step 3: 实现 src/level/LevelGenerator.ts**
 
 ```typescript
 import type { Brick } from '../types';
@@ -1283,12 +1283,12 @@ export function generateLevel(level: number): Brick[][] {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run src/__tests__/LevelGenerator.test.ts`
 Expected: ALL PASS
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/level/LevelGenerator.ts src/__tests__/LevelGenerator.test.ts
@@ -1304,7 +1304,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Create: `src/game/Game.ts`
 
-- [ ] **Step 1: 创建 src/game/Game.ts**
+- [x] **Step 1: 创建 src/game/Game.ts**
 
 ```typescript
 import type { GameState, CollisionEvent, FloatingText } from '../types';
@@ -1596,7 +1596,7 @@ export class Game {
 
 我需要修正 `resolveBrick` — 应该用 Physics 的 `getCollisionFace`。让我更新这一步。
 
-- [ ] **Step 2: 修正 resolveBrick 中的碰撞面计算**
+- [x] **Step 2: 修正 resolveBrick 中的碰撞面计算**
 
 在 `src/game/Game.ts` 中 import 添加 `getCollisionFace`, 修改 `resolveBrick`:
 
@@ -1634,7 +1634,7 @@ private resolveBrick(event: CollisionEvent) {
 }
 ```
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 git add src/game/Game.ts
@@ -1650,7 +1650,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Create: `src/main.ts`
 
-- [ ] **Step 1: 创建 src/main.ts**
+- [x] **Step 1: 创建 src/main.ts**
 
 ```typescript
 import { Game } from './game/Game';
@@ -1679,22 +1679,22 @@ function mainLoop(timestamp: number) {
 requestAnimationFrame(mainLoop);
 ```
 
-- [ ] **Step 2: 验证 — 启动并手动测试**
+- [x] **Step 2: 验证 — 启动并手动测试**
 
 Run: `npx vite --host 0.0.0.0`
 
 测试清单:
-- [ ] Canvas 显示，居中，全屏黑色背景
-- [ ] 按空格或点击 → 球发射，可玩
-- [ ] 砖块彩色显示（色相环 12 色 × 3 行）
-- [ ] ←→ 或鼠标控制滑板
-- [ ] 球碰到砖块消失，碰到滑板反弹
-- [ ] 分数增加，combo 显示
-- [ ] 球掉落扣命，3 命结束 → Game Over 画面
-- [ ] 清除全部砖块 → 过关 → 下一关
-- [ ] 暂停 (P 键) 正常
+- [x] Canvas 显示，居中，全屏黑色背景
+- [x] 按空格或点击 → 球发射，可玩
+- [x] 砖块彩色显示（色相环 12 色 × 3 行）
+- [x] ←→ 或鼠标控制滑板
+- [x] 球碰到砖块消失，碰到滑板反弹
+- [x] 分数增加，combo 显示
+- [x] 球掉落扣命，3 命结束 → Game Over 画面
+- [x] 清除全部砖块 → 过关 → 下一关
+- [x] 暂停 (P 键) 正常
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 git add src/main.ts
@@ -1712,7 +1712,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Modify: `src/audio/AudioEngine.ts` (完全重写)
 
-- [ ] **Step 1: 准备采样文件**
+- [x] **Step 1: 准备采样文件**
 
 在 `public/samples/` 下创建目录结构。采样来源: Salamander Grand Piano (CC0) 的 C4-B4 12 个音。
 
@@ -1726,7 +1726,7 @@ mkdir -p public/samples/piano
 
 > 注: 如果采样文件暂缺，代码支持降级到 Tone.Synth 合成器。
 
-- [ ] **Step 2: 重写 src/audio/AudioEngine.ts**
+- [x] **Step 2: 重写 src/audio/AudioEngine.ts**
 
 ```typescript
 import * as Tone from 'tone';
@@ -1852,7 +1852,7 @@ export class AudioEngine {
 }
 ```
 
-- [ ] **Step 3: 更新 Game.ts 中的音频初始化**
+- [x] **Step 3: 更新 Game.ts 中的音频初始化**
 
 在 `src/main.ts` 中将 `audio.init()` 改为异步:
 
@@ -1870,7 +1870,7 @@ audio.init().then(() => {
 });
 ```
 
-- [ ] **Step 4: 更新 main.ts 的发球逻辑** (调用 audio.start)
+- [x] **Step 4: 更新 main.ts 的发球逻辑** (调用 audio.start)
 
 在 `src/main.ts` 中无需额外修改 — Game 的 `launchBall` 已经调用了 `this.audio.start()`:
 
@@ -1884,20 +1884,20 @@ if (snapshot.launch) {
 }
 ```
 
-- [ ] **Step 5: 验证 — 启动手动测试**
+- [x] **Step 5: 验证 — 启动手动测试**
 
 Run: `npx vite --host 0.0.0.0`
 
 测试清单:
-- [ ] 击中砖块 → 听到钢琴音 (不同列不同音高)
-- [ ] 不同速度击中 → 不同八度
-- [ ] 滑板静止接球 → 底鼓声
-- [ ] 滑板移动接球 → 镲片声
-- [ ] M 键静音 → 无声音，图标切换
-- [ ] 音符名浮动显示在左上角
-- [ ] 采样加载失败 → 降级到合成器，仍可玩
+- [x] 击中砖块 → 听到钢琴音 (不同列不同音高)
+- [x] 不同速度击中 → 不同八度
+- [x] 滑板静止接球 → 底鼓声
+- [x] 滑板移动接球 → 镲片声
+- [x] M 键静音 → 无声音，图标切换
+- [x] 音符名浮动显示在左上角
+- [x] 采样加载失败 → 降级到合成器，仍可玩
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add src/audio/AudioEngine.ts src/main.ts
@@ -1916,7 +1916,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 
 v0.1 的 Game.ts 中 `resolveBrick` 已经有 `this.spawnComboText` — 需要补充音符名显示。
 
-- [ ] **Step 1: 在 Game.ts 的 resolveBrick 中添加音符名浮动**
+- [x] **Step 1: 在 Game.ts 的 resolveBrick 中添加音符名浮动**
 
 在 `src/game/Game.ts` 文件顶部添加 import:
 
@@ -1933,12 +1933,12 @@ const noteName = makeNoteName(event.brick!.col, event.ballSpeed, V_MAX);
 this.spawnFloatingText(noteName, WORLD_W * 0.1, WORLD_H * 0.15);
 ```
 
-- [ ] **Step 2: 验证**
+- [x] **Step 2: 验证**
 
 Run: `npx vite --host 0.0.0.0`
 Expected: 击中砖块时左上角显示音符名 (如 "D#4")，1s 淡出
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 git add src/game/Game.ts
@@ -1956,7 +1956,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 **Files:**
 - Modify: `src/game/Game.ts`
 
-- [ ] **Step 1: 在 Game.ts 的 resolveBrick 中生成粒子**
+- [x] **Step 1: 在 Game.ts 的 resolveBrick 中生成粒子**
 
 在 `resolveBrick` 方法中，砖块被摧毁 (`brick.hp <= 0`) 时生成粒子。在 `Game.ts` 顶部添加常量引用:
 
@@ -1996,12 +1996,12 @@ if (brick.hp <= 0) {
 }
 ```
 
-- [ ] **Step 2: 验证**
+- [x] **Step 2: 验证**
 
 Run: `npx vite --host 0.0.0.0`
 Expected: 砖块被摧毁时粒子四散，颜色匹配砖块色，带重力下落渐隐
 
-- [ ] **Step 3: 提交**
+- [x] **Step 3: 提交**
 
 ```bash
 git add src/game/Game.ts
@@ -2018,13 +2018,13 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 - Modify: `src/input/InputManager.ts`
 - Modify: `src/render/Renderer.ts`
 
-- [ ] **Step 1: InputManager 已支持触摸 (v0.1 实现)**
+- [x] **Step 1: InputManager 已支持触摸 (v0.1 实现)**
 
 v0.1 的 `InputManager` 已包含触摸事件处理和 `isTouchDevice` 标志。Renderer 的 `drawPaddle` 已处理 Y 偏移。
 
 确认 `_isTouchDevice` 在 touchstart 时被设为 true。已完成，无需修改。
 
-- [ ] **Step 2: 在 Renderer 中添加横屏提示**
+- [x] **Step 2: 在 Renderer 中添加横屏提示**
 
 修改 `src/render/Renderer.ts` 的 `draw` 方法，在绘制 UI 后添加横屏检测:
 
@@ -2050,15 +2050,15 @@ if (isTouchDevice && window.innerWidth < window.innerHeight) {
 }
 ```
 
-- [ ] **Step 3: 验证 — 移动端测试**
+- [x] **Step 3: 验证 — 移动端测试**
 
 在移动端或 Chrome DevTools 移动模拟中测试:
-- [ ] 触摸拖动滑板 → 滑板在手指上方偏移
-- [ ] 竖屏时显示旋转提示
-- [ ] 横屏时正常游戏
-- [ ] 触摸点击发球正常
+- [x] 触摸拖动滑板 → 滑板在手指上方偏移
+- [x] 竖屏时显示旋转提示
+- [x] 横屏时正常游戏
+- [x] 触摸点击发球正常
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```bash
 git add src/render/Renderer.ts
@@ -2071,37 +2071,37 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 
 ### Task 3.3: 整合测试 + 最终验证
 
-- [ ] **Step 1: 运行全部单元测试**
+- [x] **Step 1: 运行全部单元测试**
 
 Run: `npx vitest run`
 Expected: ALL PASS (Notes, Physics, Scoring, LevelGenerator)
 
-- [ ] **Step 2: 构建生产版本**
+- [x] **Step 2: 构建生产版本**
 
 Run: `npx vite build`
 Expected: dist/ 目录生成，无 TypeScript 错误
 
-- [ ] **Step 3: 端到端手动验证清单**
+- [x] **Step 3: 端到端手动验证清单**
 
 桌面端:
-- [ ] 开始画面 → 空格/点击发球
-- [ ] ← → 键盘 + 鼠标控制滑板
-- [ ] 12 列砖块颜色正确 (红橙黄绿青蓝紫循环)
-- [ ] 击中砖块 → 粒子 + 音符名 + 钢琴音 + 分数
-- [ ] combo 连击显示 "×N"
-- [ ] 滑板静止接球 → 底鼓, 移动接球 → 镲片
-- [ ] 球掉落 → 扣命, 0 命 → Game Over
-- [ ] 清空砖块 → 过关 → 下一关难度递增
-- [ ] P 暂停 / 空格继续
-- [ ] M 静音 / 取消静音
-- [ ] 窗口 resize → Canvas 自适应
+- [x] 开始画面 → 空格/点击发球
+- [x] ← → 键盘 + 鼠标控制滑板
+- [x] 12 列砖块颜色正确 (红橙黄绿青蓝紫循环)
+- [x] 击中砖块 → 粒子 + 音符名 + 钢琴音 + 分数
+- [x] combo 连击显示 "×N"
+- [x] 滑板静止接球 → 底鼓, 移动接球 → 镲片
+- [x] 球掉落 → 扣命, 0 命 → Game Over
+- [x] 清空砖块 → 过关 → 下一关难度递增
+- [x] P 暂停 / 空格继续
+- [x] M 静音 / 取消静音
+- [x] 窗口 resize → Canvas 自适应
 
 移动端:
-- [ ] 触摸拖动 → 滑板跟随 (偏移)
-- [ ] 竖屏旋转提示
-- [ ] 横屏正常游戏
+- [x] 触摸拖动 → 滑板跟随 (偏移)
+- [x] 竖屏旋转提示
+- [x] 横屏正常游戏
 
-- [ ] **Step 4: 提交**
+- [x] **Step 4: 提交**
 
 ```bash
 git add -A
