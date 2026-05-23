@@ -5,6 +5,7 @@ import type { AudioEngine } from '../audio/AudioEngine';
 import { checkBrickCollision, checkPaddleCollision, checkWallCollision, reflectVelocity, paddleReflect, countAliveBricks, getCollisionFace } from './Physics';
 import { calculateScore, shouldResetCombo } from './Scoring';
 import { generateLevel } from '../level/LevelGenerator';
+import { makeNoteName } from '../audio/Notes';
 import {
   WORLD_W, WORLD_H, BALL_RADIUS, BALL_INITIAL_SPEED,
   V_MAX, PADDLE_WIDTH, PADDLE_HEIGHT, PADDLE_Y,
@@ -236,6 +237,9 @@ export class Game {
     s.lastHitTime = now;
     s.score += calculateScore(s.combo);
     this.spawnComboText(s.combo);
+
+    const noteName = makeNoteName(event.brick!.col, event.ballSpeed, V_MAX);
+    this.spawnFloatingText(noteName, WORLD_W * 0.1, WORLD_H * 0.15);
 
     this.audio.onCollision(event);
   }
